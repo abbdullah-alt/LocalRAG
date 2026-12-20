@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local runtime data & indices
+data/*.npz
+data/*.json
+data/uploads/
+!data/.gitkeep
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+.gemini/
+.playwright-mcp/
+
+# OS & local guide
+.DS_Store
+Thumbs.db
+LocalRAG_Phase_by_Phase_Guide.docx
