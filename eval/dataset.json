@@ -1,0 +1,128 @@
+[
+  {
+    "id": "q01",
+    "category": "semantic",
+    "query": "Why shouldn't we feed an entire huge manual directly into an LLM prompt?",
+    "expected_file": "rag_architecture.md",
+    "expected_any": ["finite context windows", "dilutes attention", "400 to 600"]
+  },
+  {
+    "id": "q02",
+    "category": "semantic",
+    "query": "Why should neighboring text pieces repeat a small portion of words at their edges?",
+    "expected_file": "rag_architecture.md",
+    "expected_any": ["15 to 20 percent overlap", "boundaries from being severed"]
+  },
+  {
+    "id": "q03",
+    "category": "hybrid",
+    "query": "Which metadata fields are stored on every chunk to enable clickable citations?",
+    "expected_file": "rag_architecture.md",
+    "expected_any": ["doc_id", "page_number", "chunk_index"]
+  },
+  {
+    "id": "q04",
+    "category": "hybrid",
+    "query": "What temperature reduces hallucination and what refusal phrase is used when evidence is missing?",
+    "expected_file": "rag_architecture.md",
+    "expected_any": ["0.15", "couldn't find this in your uploaded documents"]
+  },
+  {
+    "id": "q05",
+    "category": "semantic",
+    "query": "How do two sentences with different words still match semantically in high-dimensional space?",
+    "expected_file": "vector_and_bm25.md",
+    "expected_any": ["768-dimensional", "same direction in vector space"]
+  },
+  {
+    "id": "q06",
+    "category": "semantic",
+    "query": "How does scaling vectors to unit length speed up similarity calculations in NumPy?",
+    "expected_file": "vector_and_bm25.md",
+    "expected_any": ["matrix @ query_vector", "unit length"]
+  },
+  {
+    "id": "q07",
+    "category": "lexical",
+    "query": "What are the BM25 k1 and b parameter values?",
+    "expected_file": "vector_and_bm25.md",
+    "expected_any": ["k1 = 1.5", "b = 0.75"]
+  },
+  {
+    "id": "q08",
+    "category": "hybrid",
+    "query": "Why does Reciprocal Rank Fusion use ranks instead of averaging cosine and BM25 scores?",
+    "expected_file": "vector_and_bm25.md",
+    "expected_any": ["1/(60 + rank_vector)", "raw score averaging unreliable"]
+  },
+  {
+    "id": "q09",
+    "category": "hybrid",
+    "query": "Which local port does Ollama listen on and what two models does LocalRAG pair?",
+    "expected_file": "operations_and_errors.md",
+    "expected_any": ["11434", "qwen2.5:3b"]
+  },
+  {
+    "id": "q10",
+    "category": "hybrid",
+    "query": "Which two files does NumPyVectorStore write to disk for fast reloads?",
+    "expected_file": "operations_and_errors.md",
+    "expected_any": ["vectors.npz", "chunks.json"]
+  },
+  {
+    "id": "q11",
+    "category": "lexical",
+    "query": "What HTTP headers does POST /api/chat set for SSE streaming?",
+    "expected_file": "operations_and_errors.md",
+    "expected_any": ["X-Accel-Buffering: no", "text/event-stream"]
+  },
+  {
+    "id": "q12",
+    "category": "lexical",
+    "query": "LOCALRAG_INDEX_DIR and OLLAMA_BASE_URL",
+    "expected_file": "operations_and_errors.md",
+    "expected_any": ["LOCALRAG_INDEX_DIR", "OLLAMA_BASE_URL"]
+  },
+  {
+    "id": "q13",
+    "category": "lexical",
+    "query": "ERR_4092",
+    "expected_file": "operations_and_errors.md",
+    "expected_any": ["ERR_4092"]
+  },
+  {
+    "id": "q14",
+    "category": "lexical",
+    "query": "ERR_5104",
+    "expected_file": "operations_and_errors.md",
+    "expected_any": ["ERR_5104"]
+  },
+  {
+    "id": "q15",
+    "category": "lexical",
+    "query": "ERR_6208",
+    "expected_file": "operations_and_errors.md",
+    "expected_any": ["ERR_6208"]
+  },
+  {
+    "id": "q16",
+    "category": "semantic",
+    "query": "What happens if a newly selected embedding model produces a different vector size than the saved index?",
+    "expected_file": "operations_and_errors.md",
+    "expected_any": ["ERR_5104", "dimension mismatch"]
+  },
+  {
+    "id": "q17",
+    "category": "semantic",
+    "query": "In what order does recursive splitting try text delimiters before falling back to spaces?",
+    "expected_file": "rag_architecture.md",
+    "expected_any": ["paragraph breaks first", "sentence boundaries"]
+  },
+  {
+    "id": "q18",
+    "category": "hybrid",
+    "query": "What kind of queries can pure dense vector search miss that Okapi BM25 catches?",
+    "expected_file": "vector_and_bm25.md",
+    "expected_any": ["exact identifiers", "acronyms"]
+  }
+]
