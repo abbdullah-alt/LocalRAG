@@ -1,0 +1,36 @@
+{
+  "corpus_files": [
+    "operations_and_errors.md",
+    "rag_architecture.md",
+    "vector_and_bm25.md"
+  ],
+  "total_chunks": 14,
+  "num_queries": 18,
+  "top_k": 5,
+  "results": [
+    {
+      "mode": "vector",
+      "queries": 18,
+      "hits": 18,
+      "recall_at_5": 100.0,
+      "mrr": 0.9444,
+      "avg_latency_ms": 2126.33
+    },
+    {
+      "mode": "bm25",
+      "queries": 18,
+      "hits": 17,
+      "recall_at_5": 94.44,
+      "mrr": 0.9444,
+      "avg_latency_ms": 0.03
+    },
+    {
+      "mode": "hybrid",
+      "queries": 18,
+      "hits": 18,
+      "recall_at_5": 100.0,
+      "mrr": 0.9306,
+      "avg_latency_ms": 2126.88
+    }
+  ]
+}
