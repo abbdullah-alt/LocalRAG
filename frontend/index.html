@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalRAG — Hybrid Local RAG &amp; Retrieval Inspector</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233b82f6'/><text x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='white'>LR</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">LR</span>
+        <div>
+          <h1 class="brand-title">LocalRAG</h1>
+          <p class="brand-sub">100% Local Hybrid RAG &amp; Retrieval Inspector</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div id="health-pill" class="health-pill" title="Local Ollama & index status">
+          <span class="status-dot"></span>
+          <span id="health-text">Connecting...</span>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <span id="theme-icon">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Three-Column Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar: Document Library -->
+      <aside class="panel sidebar" aria-label="Document library">
+        <div class="panel-header">
+          <h2>Documents</h2>
+          <span id="doc-counter" class="badge">0 files</span>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PDF, Markdown, or text document">
+          <input id="file-input" type="file" accept=".pdf,.md,.markdown,.txt" hidden />
+          <div class="dropzone-title">Drop PDF, MD, or TXT</div>
+          <div class="dropzone-sub">or click to browse — indexed locally</div>
+        </div>
+
+        <div id="upload-status" class="upload-status" aria-live="polite"></div>
+
+        <div id="doc-list" class="doc-list">
+          <div class="empty-state">No documents indexed yet. Upload a file to begin.</div>
+        </div>
+      </aside>
+
+      <!-- Center Column: Grounded Chat -->
+      <section class="panel chat-panel" aria-label="Grounded chat">
+        <div class="panel-header">
+          <h2>Grounded Q&amp;A</h2>
+          <div class="chat-header-meta">
+            <span id="active-mode-badge" class="badge badge-accent">HYBRID (RRF)</span>
+            <button id="clear-chat-btn" class="text-btn" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <div class="welcome-card">
+            <h3>Ask questions grounded in your local files</h3>
+            <p>
+              Every answer is generated locally with inline <code>[1]</code> citations.
+              Click any citation badge to highlight the exact source chunk and inspect its
+              Vector, BM25, and RRF scores on the right.
+            </p>
+            <div class="starter-prompts">
+              <button class="starter-btn" type="button" data-prompt="What values of k1 and b does BM25 use, and what formula does RRF use?">
+                BM25 k1/b &amp; RRF formula
+              </button>
+              <button class="starter-btn" type="button" data-prompt="Why does recursive chunking use overlap between adjacent chunks?">
+                Why chunk overlap matters
+              </button>
+              <button class="starter-btn" type="button" data-prompt="What does error code ERR_4092 illustrate?">
+                Exact code lookup (ERR_4092)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-input-bar">
+          <textarea
+            id="chat-input"
+            rows="1"
+            placeholder="Ask a question about your uploaded documents..."
+            aria-label="Ask a question"
+            required
+          ></textarea>
+          <button id="send-btn" class="primary-btn" type="submit">Send</button>
+        </form>
+      </section>
+
+      <!-- Right Column: Live Retrieval Inspector -->
+      <aside class="panel inspector" aria-label="Retrieval inspector">
+        <div class="panel-header">
+          <h2>Retrieval Inspector</h2>
+          <span id="latency-badge" class="badge mono">— ms</span>
+        </div>
+
+        <div class="inspector-controls">
+          <div class="control-group">
+            <span class="control-label">Search Mode</span>
+            <div id="mode-switcher" class="segmented" role="group" aria-label="Retrieval mode">
+              <button type="button" class="seg-btn active" data-mode="hybrid">Hybrid</button>
+              <button type="button" class="seg-btn" data-mode="vector">Vector</button>
+              <button type="button" class="seg-btn" data-mode="bm25">BM25</button>
+            </div>
+          </div>
+
+          <div class="control-group topk-group">
+            <label for="topk-range" class="control-label">
+              Top-k <strong id="topk-value" class="mono">5</strong>
+            </label>
+            <input id="topk-range" type="range" min="1" max="10" value="5" />
+          </div>
+        </div>
+
+        <div id="inspector-query-bar" class="inspector-query-bar hidden">
+          <span class="query-label">Query:</span>
+          <span id="inspector-query-text" class="query-text"></span>
+        </div>
+
+        <div id="inspector-results" class="inspector-results">
+          <div class="empty-state">
+            Ask a question or switch search modes to inspect Vector cosine scores, BM25 scores, and RRF ranks live.
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
